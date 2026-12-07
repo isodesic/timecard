@@ -1,14 +1,21 @@
 # Timecard
 
-A BUSY Bar app for tracking time per client, project, or activity: pick one, time the work like a stopwatch, and log each session to a CSV file on the bar (and, optionally, Airtable or Clockify) for billing or time management.
+A BUSY Bar app for tracking time spent on a task for a client, project, or activity. Run a timer, make adjustments if necessary, specify the task, and log each session to a CSV file on the BUSY Bar (and, optionally, Airtable or Clockify) for billing or time management.
 
 **Catalog summary:** Track time per client, project, or activity, logged to a CSV, Airtable, or Clockify, for billing or time management.
+
+## Quick start
+
+1. Add your clients (or projects, or activities) and your tasks in your BUSY Bar's [web page](http://10.0.4.20/), under **Apps → Timecard**.
+2. Open Timecard, turn the wheel to a client, and press **Start**.
+3. Press **Start** to pause, then choose **Finish**, adjust the time if needed, and pick a task. The session is saved.
+4. Download `timecard_log.csv` whenever you want it (see [The session log](#the-session-log)), or turn on Airtable or Clockify to send each session there too.
 
 ## Using it
 
 | Screen | Wheel | Start / OK | Back |
 | --- | --- | --- | --- |
-| Client list | choose client | start the timer | leave the app |
+| Client/project list | choose client/project | start the timer | leave the app |
 | Running (`hh:mm` with ticking seconds, or billable hours) | — | pause | ask to discard the session (the timer keeps counting) |
 | Paused | choose **Continue**, **Finish**, **Exit app**, or **Discard** | Start: continue the timer; OK: do the highlighted option | continue the timer |
 | Discard? | — | discard the session (nothing is logged), back to the client list | keep it, back to the running timer or the paused screen |
@@ -18,11 +25,11 @@ A BUSY Bar app for tracking time per client, project, or activity: pick one, tim
 | Not saved | — | try again | back to the paused session |
 
 - Pausing and continuing works like a stopwatch: the time is kept to the millisecond, and the screen shows whole hours and minutes.
-- On the paused screen **Continue** is highlighted, so pressing Start twice pauses and resumes. The wheel stops at the ends of the list: **Discard** is last, so it is only reached by turning past **Finish** and **Exit app**, and asks once more before it throws the session away.
+- On the paused screen, Start always continues the timer, so pressing Start twice pauses and resumes. The wheel stops at the ends of the list: **Discard** is last, so it is only reached by turning past **Finish** and **Exit app**, and asks once more before it throws the session away.
 - **Exit app** leaves the app with the session paused; it stays paused until you open the app again.
 - **Time limit:** a session stops at 99:59 of active time (the most `hh:mm` can show), even if that happens while the app is closed. It pauses itself with "Time limit" in red where the client name was, and only **Finish**, **Exit app**, and **Discard** are offered (choose with OK); Start and Back do nothing there. Adjust time then offers no additions, only removals (up to 120 minutes); for bigger corrections, edit the session in the CSV, Airtable, or Clockify.
 - A session in progress is stored on the bar. Leaving the app any other way (holding Back, or moving the switch to another mode) keeps a running timer counting, even while the app is closed: the time is worked out from when it started when you reopen the app. Restarting the bar does not lose a session either.
-- The client screen shows the Timecard logo (a timecard with a clock) on the left, with the client name and a green "Start" to its right. Client names up to 55 px (roughly 13 characters) fit; longer ones scroll sideways. The time of day sits at the bottom right, level with "Start", on a 12-hour clock with "a" or "p" (for example "2:45p"), in the dark grey of the logo's clock rim with a dimmed red "a"/"p"; it updates at the start of each minute. The list starts at the client used last.
+- The client screen shows the Timecard logo on the left, with the client name and a green "Start" to its right. Client names up to 55 px (roughly 13 characters) fit; longer ones scroll sideways. The time of day sits at the bottom right, level with "Start", on a 12-hour clock with "a" or "p" (for example "2:45p"), in the dark grey of the logo's clock rim with a dimmed red "a"/"p"; it updates at the start of each minute. The list starts at the client used last.
 - The front LED shows the client name exactly as typed in the settings, centered on the top row, with the small Timecard logo, the play icon, and the bold hh:mm timer below, followed by the seconds (":ss") in a small font so you can see it ticking (bright, dimmed, or hidden: see **Seconds display** below). The seconds disappear when paused. Names up to 70 px (about 16 characters) fit; longer ones are cut at the edge (they never scroll). When paused, the pause icon and the same bold timer move to the left, and the right side shows the selected option with the next one dimmed below it.
 - After **Finish**, the timer has stopped at that moment. First, **Adjust time**: a list of minutes to add or remove (+0 in the middle; -1, -2 … -120 above in red; +1, +2 … +120 below in green; steps of 1 up to 15, then 20–60 in 5s, then 75, 90, 105, and 120) on the right next to "min", with the cyan "Adjust time" title and the adjusted total on the left. You cannot remove more than was recorded. Then pick the task from a list beside a clipboard icon: the selected task in the middle, the previous and next ones dimmed above and below. The list starts at the task chosen the last time a session for that client was saved (the first task for a client with none yet), so each client remembers its own. Task names up to 55 px (about 13 characters, e.g. "Zoom Meeting") fit; the selected one scrolls sideways if it is longer, and the dimmed ones above and below are cut at the edge. With no tasks set, Finish saves straight after the adjustment. The Saved screen then shows a green checkbox with "Saved" and the time, the client, and the task (dimmed).
 - While running, the back screen shows the chosen time big with the ticking seconds (or "hrs") beside it, and the other form smaller below.
@@ -30,7 +37,7 @@ A BUSY Bar app for tracking time per client, project, or activity: pick one, tim
 
 ## Clients and tasks
 
-What you track time for (clients, projects, or activities) is a comma-separated list in the **Clients / Projects / Activities** setting (up to 255 characters), for example `Acme Studio, Website redesign, Admin, Stretch`. Edit them in the BUSY Bar web UI (http://10.0.4.20 over USB) under this app's settings, then reopen the app: apps read their settings only when they start. With the list empty, the front says "No project list" beside the Timecard logo, the back says "No projects to track yet", and both ask you to add clients, projects, or activities in settings. Entries with no letters or numbers (".", "-", "...") are ignored in both lists, so a list of only those counts as empty. Client names cannot contain commas. Accented letters show without accents on the bar but are saved as typed.
+What you track time for (clients, projects, or activities) is a comma-separated list in the **Clients / Projects / Activities** setting (up to 255 characters), for example `Star Consulting, Peak Architecture, BUSY Bar App, My Website, Quick Workout`. Edit them in the BUSY Bar web UI (http://10.0.4.20 over USB) under this app's settings, then reopen the app: apps read their settings only when they start. With the list empty, the front says "No project list" beside the Timecard logo, the back says "No projects to track yet", and both ask you to add clients, projects, or activities in settings. Entries with no letters or numbers (".", "-", "...") are ignored in both lists, so a list of only those counts as empty. Client names cannot contain commas. Accented letters show without accents on the bar but are saved as typed.
 
 Tasks, the types of work performed, work the same way, in the **Tasks / Activities / Categories** setting, for example `Email, Call, Zoom Meeting, Blog Post, Illustration, CAD` (the default). Leave it empty to skip choosing a task. If it has text but no usable task (only commas or dots, for example), **Finish** shows "Invalid task list" beside the clipboard instead, asking you to add tasks, activities, or categories in settings; Start or OK there saves the session without a task, and Back returns to Adjust time.
 
@@ -66,7 +73,7 @@ Each time you choose **Finish** and a task, one line is added to the log in the 
 | `elapsed` | start to end including pauses, `h:mm:ss` (not changed by an adjustment) |
 | `time_adjustment` | minutes added (or, negative, removed) on the Adjust time screen, e.g. `5`, `-3`, `0` |
 | `active_minutes` | time actually running plus the adjustment, to the nearest minute |
-| `billable_hours` | time actually running, rounded per the billing settings (by default to the nearest 6 minutes), in hours with three decimals, e.g. `1.100`; empty when **Log billable hours** is off |
+| `billable_hours` | time actually running plus the adjustment, rounded per the billing settings (by default to the nearest 6 minutes), in hours with three decimals, e.g. `1.100`; empty when **Log billable hours** is off |
 
 `active_minutes` and `billable_hours` are both rounded from the exact running time plus the adjustment. With **Bill at least one increment** on (the default), every logged session bills at least one increment; use **Discard** for one that should not count.
 

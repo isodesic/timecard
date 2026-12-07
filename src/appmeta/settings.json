@@ -5,8 +5,8 @@
     "clients": {
       "type": "string",
       "label": "Clients / Projects / Activities",
-      "description": "What or who you track time for, separated by commas, e.g. Star Consulting, Peak Architecture, MXT Design, My Website, Quick Workout, etc. Restart app to apply changes.",
-      "default": "Star Consulting, Peak Architecture, MXT Design, My Website, Quick Workout",
+      "description": "What or who you track time for, separated by commas, e.g. Star Consulting, Peak Architecture, BUSY Bar App, My Website, Quick Workout, etc. Restart app to apply changes.",
+      "default": "Star Consulting, Peak Architecture, BUSY Bar App, My Website, Quick Workout",
       "min_length": 0,
       "max_length": 255
     },
