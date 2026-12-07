@@ -1,0 +1,140 @@
+{
+  "format_version": 1,
+  "version": 1,
+  "fields": {
+    "clients": {
+      "type": "string",
+      "label": "Clients / Projects / Activities",
+      "description": "What or who you track time for, separated by commas, e.g. Star Consulting, Peak Architecture, MXT Design, My Website, Quick Workout, etc. Restart app to apply changes.",
+      "default": "Star Consulting, Peak Architecture, MXT Design, My Website, Quick Workout",
+      "min_length": 0,
+      "max_length": 255
+    },
+    "tasks": {
+      "type": "string",
+      "label": "Tasks / Activities / Categories",
+      "description": "Types of work performed (selected at the end), separated by commas, e.g. Email, Call, Zoom Meeting, Blog Post, Illustration, CAD, etc. Leave empty to skip choosing a task. Restart app to apply changes.",
+      "default": "Email, Call, Zoom Meeting, Blog Post, Illustration, CAD",
+      "min_length": 0,
+      "max_length": 255
+    },
+    "time_display": {
+      "type": "enum",
+      "label": "Time display",
+      "description": "What the bar shows while timing, paused and saved: the timer (hh:mm, with ticking seconds) or billable hours (00.00 hrs, rounded per the billing settings; needs \"Log billable hours\" turned on). The back screen also shows the other one, smaller.",
+      "default": "timer",
+      "options": [
+        { "value": "timer", "label": "Timer (hh:mm)" },
+        { "value": "billable", "label": "Billable hours (00.00 hrs)" }
+      ]
+    },
+    "seconds_display": {
+      "type": "enum",
+      "label": "Seconds display",
+      "description": "How to display the ticking seconds (:ss) to the right of the timer on the front screen while timing, when the \"Time display\" setting is set to \"Timer (hh:mm)\". The back screen always shows the ticking seconds.",
+      "default": "dim",
+      "options": [
+        { "value": "bright", "label": "Bright" },
+        { "value": "dim", "label": "Dim" },
+        { "value": "off", "label": "Off" }
+      ]
+    },
+    "billing_enabled": {
+      "type": "boolean",
+      "label": "Log billable hours",
+      "description": "When on, each session's billable hours are calculated based on the settings below and logged to the CSV, Airtable, and/or Clockify. When off, the billable_hours column is left empty, the bar shows only the timer, and Clockify entries use the active time and are not marked billable.",
+      "default": true
+    },
+    "billing_rounding": {
+      "type": "enum",
+      "label": "Billable time rounding",
+      "description": "How billable_hours in the log is rounded from the active time.",
+      "default": "nearest",
+      "options": [
+        { "value": "nearest", "label": "Nearest" },
+        { "value": "floor", "label": "Round down" },
+        { "value": "ceiling", "label": "Round up" }
+      ]
+    },
+    "billing_increment": {
+      "type": "enum",
+      "label": "Billable time increment",
+      "description": "The number of minutes billable_hours is rounded to, e.g. 6 minutes = 0.1 hour.",
+      "default": "6",
+      "options": [
+        { "value": "1", "label": "1 minute" },
+        { "value": "2", "label": "2 minutes" },
+        { "value": "3", "label": "3 minutes" },
+        { "value": "4", "label": "4 minutes" },
+        { "value": "5", "label": "5 minutes" },
+        { "value": "6", "label": "6 minutes (0.1 hour)" },
+        { "value": "10", "label": "10 minutes" },
+        { "value": "15", "label": "15 minutes (quarter hour)" },
+        { "value": "30", "label": "30 minutes (half hour)" },
+        { "value": "60", "label": "60 minutes (hour)" }
+      ]
+    },
+    "billing_minimum": {
+      "type": "boolean",
+      "label": "Bill at least one increment",
+      "description": "When on, every logged session bills at least one increment, even if rounding would give 0.",
+      "default": true
+    },
+    "airtable_enabled": {
+      "type": "boolean",
+      "label": "Send to Airtable",
+      "description": "Also send every saved session to an Airtable base. The app creates a Timecard Sessions table with the log's columns the first time. Needs the BUSY Bar on Wi-Fi; sessions that cannot be sent wait and are retried. The CSV log on the BUSY Bar is always kept.",
+      "default": false
+    },
+    "airtable_url": {
+      "type": "string",
+      "label": "Airtable base URL",
+      "description": "Open the base in your browser and copy the address, e.g. https://airtable.com/appXXXXXXXXXXXXXX/... (only the app... part is used).",
+      "default": "",
+      "min_length": 0,
+      "max_length": 255
+    },
+    "airtable_token": {
+      "type": "string",
+      "label": "Airtable access token",
+      "description": "A personal access token from airtable.com/create/tokens with the scopes data.records:read, data.records:write, schema.bases:read and schema.bases:write, and access to this base. Starts with pat.",
+      "default": "",
+      "min_length": 0,
+      "max_length": 128,
+      "sensitive": true
+    },
+    "clockify_enabled": {
+      "type": "boolean",
+      "label": "Send to Clockify",
+      "description": "Also add every saved session to Clockify as a time entry, under the project you last used for that client (created if the client has none); the task is the description. Works with the free plan. Needs the BUSY Bar on Wi-Fi; sessions that cannot be sent wait and are retried. The CSV log on the BUSY Bar is always kept.",
+      "default": false
+    },
+    "clockify_api_key": {
+      "type": "string",
+      "label": "Clockify API key",
+      "description": "From Clockify: Profile settings > API > Generate. Entries go to the workspace that is active for your account.",
+      "default": "",
+      "min_length": 0,
+      "max_length": 128,
+      "sensitive": true
+    },
+    "clockify_duration": {
+      "type": "enum",
+      "label": "Clockify entry length",
+      "description": "How long each Clockify time entry is: the billable hours (rounded per the billing settings above, so Clockify's totals match the log's billable_hours; the active time when \"Log billable hours\" is turned off) or the active time to the second (after any adjustment). Entries start at the session's start.",
+      "default": "billable",
+      "options": [
+        { "value": "billable", "label": "Billable hours" },
+        { "value": "active", "label": "Active time" }
+      ]
+    },
+    "logs": {
+      "type": "string",
+      "label": "Session log (info only)",
+      "description": "Every session is kept in one CSV file. Download it (over USB): http://10.0.4.20/api/storage/read?path=/ext/apps_data/js_apps/com.isodesic.timecard/timecard_log.csv  -  Save a copy now and then as a backup.",
+      "default": "",
+      "min_length": 0,
+      "max_length": 0
+    }
+  }
+}

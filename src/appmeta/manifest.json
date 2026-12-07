@@ -1,0 +1,9 @@
+{
+  "format_version": 1,
+  "id": "com.isodesic.timecard",
+  "name": "Timecard",
+  "version": "1.0.0",
+  "api_version": "27.16.0",
+  "description": "Track time per client, project, or activity, logged to a CSV, Airtable, or Clockify, for billing or time management.",
+  "author": "Will McElwain"
+}
